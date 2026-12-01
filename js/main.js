@@ -108,6 +108,7 @@
             cookie.classList.remove("cookie--open");
             cookie.setAttribute("aria-hidden", "true");
             cookie.setAttribute("inert", "");
+            if (window.UazAnalytics) window.UazAnalytics.start();
         });
     }
 

@@ -412,9 +412,30 @@
     <!--—END COOKIE -->
 
 
+    <script src="js/analytics.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/forms.js" defer></script>
     <script src="js/catalog.js" defer></script>
+    <!-- calltouch -->
+    <script>
+    (function(w,d,n,c){w.CalltouchDataObject=n;w[n]=function(){w[n]["callbacks"].push(arguments)};if(!w[n]["callbacks"]){w[n]["callbacks"]=[]}w[n]["loaded"]=false;if(typeof c!=="object"){c=[c]}w[n]["counters"]=c;for(var i=0;i<c.length;i+=1){p(c[i])}function p(cId){var a=d.getElementsByTagName("script")[0],s=d.createElement("script"),i=function(){a.parentNode.insertBefore(s,a)},m=typeof Array.prototype.find === 'function',n=m?"init-min.js":"init.js";s.async=true;s.src="https://mod.calltouch.ru/"+n+"?id="+cId;if(w.opera=="[object Opera]"){d.addEventListener("DOMContentLoaded",i,false)}else{i()}}})(window,document,"ct","b9kll0uk");
+    </script>
+    <!-- calltouch -->
+    <!-- Calltouch widget_open-->
+    <script>
+        var key_elements = {
+            "callback": ["[data-form='callback']"],
+            "offer": ["[data-form='offer']"],
+            "bron": ["[data-form='book']"],
+            "leasing": ["[data-form='leasing']"],
+            "credit": ["[data-form='credit']"]
+        };
+
+
+        function openwidget() { for (const key in key_elements) { var elem = document.querySelectorAll(key_elements[key].toString()); var events = ['touchstart', 'mousedown', 'pointerdown']; elem.forEach(function (el) { events.forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); e.stopImmediatePropagation(); var elem_clone = el.cloneNode(true); el.replaceWith(elem_clone); var events2 = ['pointerup']; events2.forEach(function (ev2) { elem_clone.addEventListener(ev2, function (e2) { e2.preventDefault(); e2.stopImmediatePropagation(); window.ct('modules', 'widgets', 'openExternal', key); openwidget(); }, { once: true }); }); }); }); }); }; }
+        (function findwidget(i) { try { if (!window.ct('modules', 'widgets', 'isLoaded')) { console.log('Виджеты Calltouch еще не загружены'); setTimeout(function () { if (--i) findwidget(i); }, 1000) } else { console.log('Виджеты Calltouch загружены'); openwidget() } } catch (err) { console.log('Основной скрипт Calltouch еще не отработал'); setTimeout(function () { if (--i) findwidget(i); }, 1000) } })(60)
+    </script>
+    <!-- Calltouch widget_open-->
 </body>
 
 </html>
